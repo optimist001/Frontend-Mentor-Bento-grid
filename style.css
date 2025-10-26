@@ -1,0 +1,364 @@
+/* === css reset === */
+*{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+}
+
+/* === variable fonts === */
+@font-face {
+    font-family: DM Sans;
+    src: url(./assets/fonts/static/DMSans-Regular.ttf);
+}
+
+@font-face {
+    font-family: DM Sans Medium;
+    src: url(/assets/fonts/static/DMSans-Medium.ttf);
+}
+
+/* === color variables === */
+:root{
+    --Purple-100: hsl(254, 88%, 90%);
+    --Purple-500: hsl(256, 67%, 59%);
+    --Yellow-100: hsl(31, 66%, 93%);
+    --Yellow-500: hsl(39, 100%, 71%);
+    --White: hsl(0, 0%, 100%);
+    --Black: hsl(0, 0%, 7%);
+    --shadow: 0 0 10px 3px rgba(0,0,0,.15);
+}
+
+/* === general style === */
+html{
+    font-size: 18px;
+    font-family: DM Sans, Sans;
+}
+
+body{
+    width: 100%;
+    max-width: 1440px;
+    /* min-height: 100vh; */
+    display: grid;
+    place-items: center;
+    background: var(--White);
+}
+
+
+.wrapper{
+    display: grid;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 80%;
+    /* height: 100%; */
+    padding: 40px;
+    grid-auto-columns: 1fr;
+    grid-auto-rows: 50px;
+    grid-template-areas: 
+    "Box-7 Box-1 Box-1 Box-4"
+    "Box-7 Box-1 Box-1 Box-4"
+    "Box-7 Box-1 Box-1 Box-4"
+    "Box-7 Box-1 Box-1 Box-4"
+    "Box-7 Box-2 Box-3 Box-4"
+    "Box-8 Box-2 Box-3 Box-4"
+    "Box-8 Box-2 Box-3 Box-4"
+    "Box-8 Box-6 Box-5 Box-5"
+    "Box-8 Box-6 Box-5 Box-5"
+    "Box-8 Box-6 Box-5 Box-5";
+}
+
+.box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    overflow: hidden;
+}
+
+/* === general styles === */
+.bg-text{
+    font-size: 2.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.lg-text{
+    font-family: DM Sans Medium;
+    font-size: 1.85rem;
+    font-weight: 600;
+}
+
+.md-text{
+    font-family: DM Sans;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+}
+
+.sm-text{
+    font-size: .85rem;
+    font-weight: 400;
+}
+
+img{
+    max-width: 100%;
+    display: block;
+}
+
+.one,
+.five{
+    background-color: var(--Purple-500);
+}
+
+.two,
+.six{
+    background-color: var(--White);
+    box-shadow: var(--shadow);
+}
+
+.three,
+.eight{
+    background-color: var(--Yellow-500);
+}
+
+/* === box one style === */
+
+.one .bg-text{
+    color: var(--White);
+}
+
+.one .bg-text span{
+    color: var(--Yellow-500);
+}
+
+.one img{
+    width: 40%;
+    margin-top: .5rem;
+}
+
+.one .sm-text{
+    color: var(--Purple-100);
+}
+
+/* === box two style === */
+.two{
+    gap: 0;
+}
+.two img{
+    max-width: 200%;
+}
+
+/* === box three style === */
+.three{
+    justify-content: space-between;
+    position: relative;
+}
+
+
+/* === box four style === */
+.four{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 1.5rem 1.5rem 2rem;
+    background-color: var(--Purple-100);
+    position: relative;
+}
+
+.four img{
+    height: 280px;
+    object-fit: cover;
+    position: absolute;
+    object-position: left;
+    top: 100px;
+    left: 2rem;
+}
+
+/* ===  box five style === */
+.five{
+    display: grid;
+    grid-template-columns: 1.5fr 2fr;
+    padding: 3rem 1rem;
+    gap: 1rem;
+    align-items: center;
+    place-content: center;
+}
+
+.five .lg-text{
+    color: var(--White);
+}
+
+/* === box six style === */
+.six{
+    align-items: flex-start;
+}
+
+/* === box seven style === */
+.seven{
+    background-color: var(--Yellow-100);
+    gap: 1.5rem;
+}
+
+.seven span{
+    color: var(--Purple-500);
+}
+
+/* === box eight style === */
+.eight{
+    justify-content: space-between;
+}
+
+
+
+/* === desktop break === */
+
+@media (max-width:1100px){
+
+    /* html{
+        font-size: 16px;
+    } */
+
+    .bg-text{
+    font-size: 2.5rem;
+    }
+
+    .lg-text{
+        font-size: 1.75rem;
+    }
+
+    .md-text{
+        font-size: 1.25rem;
+    }
+
+    .sm-text{
+        font-size: .75rem;
+        font-weight: 400;
+    }
+    
+}
+
+/* === tablet design === */
+@media (max-width:950px){
+
+    .wrapper{
+    width: 95%;
+    grid-auto-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-template-areas: 
+    "Box-7 Box-1"
+    "Box-4 Box-3"
+    "Box-8 Box-2"
+    "Box-6 Box-5";
+    }
+
+    .two img{
+        max-width: 100%;
+        margin-bottom: 1rem;
+    }
+
+      .three{
+        align-items: center;
+        padding-top: 5rem;
+        padding-bottom: 0;
+    }
+
+    .four img{
+        position: relative;
+        width: 100%;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        height: auto;
+    }
+    
+    .five{
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+}
+
+/* === mobile design === */
+@media (max-width:500px){
+
+    .wrapper{
+    grid-auto-columns: 1fr;
+    grid-template-areas: 
+    "Box-1"
+    "Box-2"
+    "Box-3"
+    "Box-4"
+    "Box-5"
+    "Box-6"
+    "Box-7"
+    "Box-8";
+    }
+
+    .bg-text{
+    font-size: 2rem;
+    }
+
+    .lg-text{
+        font-size: 1.5rem;
+    }
+
+    .md-text{
+        font-size: 1rem;
+    }
+
+    .sm-text{
+        font-size: .75rem;
+        font-weight: 400;
+    }
+
+    .box{
+        padding: 1.5rem 1rem;
+    }
+
+    .three{
+        align-items: flex-start;
+        /* padding-right: 5rem; */
+        padding-bottom: 0;
+    }
+
+    .three img{
+        width: 70%;
+    }
+
+    .four{
+        text-align: center;
+    }
+
+    .five img{
+        width: 70%;
+    }
+
+    .seven{
+        align-items: flex-start;
+    }
+
+    /* .seven .md-text{
+        font-size: 1.4rem;
+    } */
+
+    .seven img{
+        width: 70%;
+    }
+
+    .eight{
+        align-items: flex-start;
+    }
+
+    .eight .md-text{
+        font-size: 1.25rem;
+    }
+
+    .eight img{
+        width: 70%;
+    }
+}
